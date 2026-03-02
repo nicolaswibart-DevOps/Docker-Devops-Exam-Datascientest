@@ -1,0 +1,40 @@
+services:
+
+  # Container de l'API fournie dans l'énoncé
+  exam_api:
+    image: datascientest/fastapi:1.0.0
+    ports:
+      - "8000:8000"   # permet d'accéder à l'API et à /docs depuis la machine hôte
+
+  # Container de test : Authentication
+  test_auth:
+    build: ./tests/auth      # image construite à partir du Dockerfile du test
+    depends_on:
+      - exam_api             # l'API doit être lancée avant le test
+    environment:
+      - LOG=1                # si LOG=1, le test écrit dans api_test.log
+    volumes:
+      - ./logs:/logs         # partage des logs avec la machine hôte
+    working_dir: /logs       # le fichier api_test.log sera écrit dans ce dossier
+
+  # Container de test : Authorization
+  test_authorization:
+    build: ./tests/authorization
+    depends_on:
+      - exam_api
+    environment:
+      - LOG=1
+    volumes:
+      - ./logs:/logs
+    working_dir: /logs
+
+  # Container de test : Content
+  test_content:
+    build: ./tests/content
+    depends_on:
+      - exam_api
+    environment:
+      - LOG=1
+    volumes:
+      - ./logs:/logs
+    working_dir: /logs

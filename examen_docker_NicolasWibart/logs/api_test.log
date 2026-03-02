@@ -1,0 +1,55 @@
+
+Content test: /v1/sentiment
+sentence="life is beautiful"
+score=0.5994
+=> SUCCESS
+
+Authorization test: /v1/sentiment
+user=alice
+expected=200 got=200
+=> SUCCESS
+
+Authentication test: /permissions
+user=alice pass=wonderland
+expected=200 got=200
+=> SUCCESS
+
+Content test: /v1/sentiment
+sentence="that sucks"
+score=-0.3612
+=> SUCCESS
+
+Authentication test: /permissions
+user=bob pass=builder
+expected=200 got=200
+=> SUCCESS
+
+Content test: /v2/sentiment
+sentence="life is beautiful"
+score=0.5994
+=> SUCCESS
+
+Authentication test: /permissions
+user=clementine pass=mandarine
+expected=403 got=403
+=> SUCCESS
+
+Authorization test: /v2/sentiment
+user=alice
+expected=200 got=200
+=> SUCCESS
+
+Content test: /v2/sentiment
+sentence="that sucks"
+score=-0.3612
+=> SUCCESS
+
+Authorization test: /v1/sentiment
+user=bob
+expected=200 got=200
+=> SUCCESS
+
+Authorization test: /v2/sentiment
+user=bob
+expected=403 got=403
+=> SUCCESS
